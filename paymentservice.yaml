@@ -1,0 +1,37 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: paynova-paymentservice
+  labels:
+    app: paynova-paymentservice
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: paynova-paymentservice
+  template:
+    metadata:
+      labels:
+        app: paynova-paymentservice
+    spec:
+      containers:
+        - name: payment-service
+          image: vijayaprasad/paynova-paymentservice:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: payment-service
+spec:
+  type: ClusterIP
+  selector:
+    app: paynova-paymentservice
+  ports:
+    - name: http
+      port: 5000
+      targetPort: 5000
+      protocol: TCP
