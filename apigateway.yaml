@@ -1,0 +1,37 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: paynova-apigateway
+  labels:
+    app: paynova-apigateway
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: paynova-apigateway
+  template:
+    metadata:
+      labels:
+        app: paynova-apigateway
+    spec:
+      containers:
+        - name: api-gateway
+          image: vijayaprasad/paynova-apigateway:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: apigateway-service
+spec:
+  type: ClusterIP
+  selector:
+    app: paynova-apigateway
+  ports:
+    - name: http
+      port: 5000
+      targetPort: 5000
+      protocol: TCP
