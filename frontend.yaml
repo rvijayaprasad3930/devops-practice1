@@ -1,0 +1,37 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: paynova-frontend
+  labels:
+    app: paynova-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: paynova-frontend
+  template:
+    metadata:
+      labels:
+        app: paynova-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: vijayaprasad/paynova-frontend:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: paynova-frontend
+  ports:
+    - name: http
+      port: 80
+      targetPort: 5000
+      protocol: TCP
