@@ -20,7 +20,7 @@ spec:
           image: vijayaprasad/paynova-apigateway:latest
           imagePullPolicy: Always
           ports:
-            - containerPort: 5000
+            - containerPort: 8001
 ---
 apiVersion: v1
 kind: Service
@@ -32,6 +32,6 @@ spec:
     app: paynova-apigateway
   ports:
     - name: http
-      port: 5000
-      targetPort: 5000
+      port: 8001
+      targetPort: 8001
       protocol: TCP
