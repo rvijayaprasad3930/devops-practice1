@@ -6,7 +6,7 @@ from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
 app = FastAPI(title="PayNova Frontend")
-API_GATEWAY_URL = os.getenv("API_GATEWAY_URL", "http://localhost:8001")
+API_GATEWAY_URL = os.getenv("API_GATEWAY_URL", "http://apigateway-service:8001")
 
 
 class PaymentForm(BaseModel):
