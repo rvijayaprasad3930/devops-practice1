@@ -1,0 +1,37 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: paynova-walletservice
+  labels:
+    app: paynova-walletservice
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: paynova-walletservice
+  template:
+    metadata:
+      labels:
+        app: paynova-walletservice
+    spec:
+      containers:
+        - name: wallet-service
+          image: vijayaprasad/paynova-walletservice:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: wallet-service
+spec:
+  type: ClusterIP
+  selector:
+    app: paynova-walletservice
+  ports:
+    - name: http
+      port: 5000
+      targetPort: 5000
+      protocol: TCP
