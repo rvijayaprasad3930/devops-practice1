@@ -32,6 +32,6 @@ spec:
     app: paynova-walletservice
   ports:
     - name: http
-      port: 8003
+      port: 80
       targetPort: 8003
       protocol: TCP
